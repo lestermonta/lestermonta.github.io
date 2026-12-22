@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lester Montá · Diseño de interfaces y experiencia de usuario</title>
+<meta name="description" content="Lester Montá, experto en diseño de interfaces y experiencia de usuario. Web nueva en preparación.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://www.lestermonta.com/">
+<link rel="icon" href="favicon.ico">
+<style>
+:root { --fondo: #f4f5f2; --texto: #17211d; --suave: #55615b; --boton: #17211d; --boton-texto: #f4f5f2; }
+@media (prefers-color-scheme: dark) {
+  :root { --fondo: #131a17; --texto: #eef1ec; --suave: #a3afa8; --boton: #eef1ec; --boton-texto: #131a17; }
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(1.5rem, 8vw, 7rem);
+  background: var(--fondo); color: var(--texto);
+  font: 400 1.125rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+h1 { font-size: clamp(3rem, 11vw, 7.5rem); font-weight: 700; line-height: 1; letter-spacing: -.035em; }
+.oficio { margin-top: 1.25rem; max-width: 32ch; font-size: clamp(1.125rem, 2.4vw, 1.5rem); line-height: 1.4; color: var(--suave); }
+.aviso { margin-top: clamp(2.5rem, 8vh, 5rem); max-width: 42ch; }
+a {
+  display: inline-block; margin-top: 1.5rem; padding: .85rem 1.4rem; border-radius: .5rem;
+  background: var(--boton); color: var(--boton-texto); font-weight: 600; text-decoration: none;
+}
+a:hover { text-decoration: underline; text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Lester Montá</h1>
+  <p class="oficio">Experto en diseño de interfaces y experiencia de usuario</p>
+  <p class="aviso">Estoy preparando una web nueva. Mientras tanto, puedes escribirme por LinkedIn.</p>
+  <a href="https://www.linkedin.com/in/lestermonta" rel="noopener">Escríbeme en LinkedIn</a>
+</main>
+</body>
+</html>
