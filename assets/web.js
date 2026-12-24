@@ -1,5 +1,7 @@
 (() => {
   const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  // En móvil y tableta la portada se dibuja una vez y se para: dura menos de 5 s, así que no necesita botón de pausa.
+  const unaVez = matchMedia('(max-width: 1023px)');
   const oscuro = matchMedia('(prefers-color-scheme: dark)');
   const raiz = document.documentElement;
   const esOscuro = () => (raiz.dataset.tema ? raiz.dataset.tema === 'oscuro' : oscuro.matches);
@@ -142,26 +144,30 @@
     color = { oscuro: esOscuro(), fondo: lee('--fondo'), persona: lee('--persona'), linea: lee('--tinta'), hilo: lee('--hilo'), solAlto: lee('--sol-alto'), solBajo: lee('--sol-bajo') };
   };
 
+  const acabada = () => unaVez.matches && entrada === 1;
   const paso = (ahora) => {
+    if (acabada()) return dibuja();
     marco = requestAnimationFrame(paso);
+    if (unaVez.matches && !foto) { previo = 0; return; } // quieta hasta tener el retrato
     // Ya ordenado, con 30 fotogramas por segundo basta y gasta la mitad de batería.
     const calma = entrada === 1 && Math.abs(puntero - empuje) < .002;
     if (calma && ahora - previo < 30) return;
-    const dt = Math.min(120, ahora - (previo || ahora)); previo = ahora;
-    tiempo += dt * .00035;
+    const dt = Math.min(unaVez.matches ? 1000 : 120, ahora - (previo || ahora)); previo = ahora;
+    tiempo += dt * .00035 * (unaVez.matches ? 1 - entrada ** 3 : 1); // en móvil frena antes de pararse
     if (foto) entrada = Math.min(1, entrada + dt / ENTRADA);
     empuje += (puntero - empuje) * .06;
     dibuja();
   };
   const arranca = () => {
     cancelAnimationFrame(marco); previo = 0;
+    boton.hidden = unaVez.matches;
     boton.textContent = marcha ? 'Pausar el movimiento' : 'Activar el movimiento';
-    if (marcha && visible) marco = requestAnimationFrame(paso);
+    if (marcha && visible && !acabada()) marco = requestAnimationFrame(paso);
     else dibuja();
   };
 
-  boton.hidden = false;
   boton.addEventListener('click', () => { marcha = !marcha; if (!marcha) entrada = 1; arranca(); });
+  unaVez.addEventListener('change', arranca);
   quieto.addEventListener('change', () => { marcha = !quieto.matches; entrada = 1; arranca(); });
   // A la izquierda el cursor ordena las líneas; a la derecha deja avanzar un poco el enredo.
   const portada = lienzo.parentElement;
