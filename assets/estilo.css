@@ -54,7 +54,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--fijo, 104px) - 2px); -webkit-text-size-adjust: 100%; }
 body {
   position: relative;
   margin: 0;
@@ -69,6 +69,7 @@ h1, h2, h3, strong { font-weight: 500; }
 h1, h2 { text-wrap: balance; }
 h2 { max-width: 17em; font-size: clamp(2.125rem, 4.6vw, 4.25rem); line-height: 1.04; letter-spacing: -.035em; }
 section, footer { padding: var(--aire) var(--margen); }
+a, button { scroll-margin-top: 16px; }
 a { color: inherit; text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: 2px; }
 /* El contorno usa el color del texto, que siempre contrasta con su fondo. */
@@ -83,10 +84,18 @@ main:focus { outline: 0; }
 .saltar:focus { transform: none; }
 
 .cabecera {
-  position: relative; z-index: 2;
+  position: sticky; z-index: 2; top: calc(-1 * var(--sube, 0px));
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px;
-  padding: 14px var(--margen) 0;
+  padding: 8px var(--margen);
+  border-bottom: 1px solid transparent; /* visible solo en alto contraste */
+  background: var(--fondo); color: var(--tinta);
 }
+/* Fija, toma los colores de la sección que tiene debajo. */
+.cabecera.claro { --fondo: var(--panel); --tinta: var(--panel-tinta); }
+.cabecera.noche { --fondo: var(--noche); --tinta: var(--noche-tinta); }
+/* En móvil solo queda fija la fila de enlaces; el botón vuelve si recibe el foco. */
+.cabecera:has(#tema:focus-visible) { top: 0; }
+@media (max-height: 320px) { .cabecera { position: relative; top: 0; } html { scroll-padding-top: 0; } }
 .cabecera strong { font-weight: 600; }
 .cabecera nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
 #tema {
@@ -224,6 +233,7 @@ footer h2 { max-width: 13em; font-size: clamp(2.5rem, 6.5vw, 6.5rem); line-heigh
 #hilo path { stroke: var(--hilo); stroke-width: 5; stroke-linecap: round; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .cabecera { transition: background-color .25s, color .25s, top .2s; }
   .foco path { stroke-dasharray: 1; stroke-dashoffset: 0; }
   .foco .espera path { stroke-dashoffset: 1; }
   .foco svg:not(.espera) path { transition: stroke-dashoffset 1.4s cubic-bezier(.3, 0, .1, 1); transition-delay: calc(var(--i) * 60ms); }

@@ -287,6 +287,23 @@
     c.svg.parentElement.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') tensa(c, .7); });
   });
 
+  /* ---------- Cabecera fija: su alto visible y los colores de la sección que cubre ---------- */
+  const cabecera = document.querySelector('.cabecera'), enlaces = cabecera.querySelector('nav');
+  const zonas = [...document.querySelectorAll('section, footer')];
+  const viste = () => {
+    const y = cabecera.getBoundingClientRect().bottom - 1;
+    const z = zonas.findLast((e) => e.getBoundingClientRect().top <= y);
+    for (const t of ['claro', 'noche']) cabecera.classList.toggle(t, !!z?.classList.contains(t));
+  };
+  new ResizeObserver(() => {
+    const dosFilas = enlaces.offsetTop > interruptor.offsetTop + interruptor.offsetHeight / 2;
+    const sube = dosFilas ? enlaces.offsetTop - 4 : 0;
+    raiz.style.setProperty('--sube', `${sube}px`);
+    raiz.style.setProperty('--fijo', `${cabecera.offsetHeight - sube}px`);
+    viste();
+  }).observe(cabecera);
+  addEventListener('scroll', viste, { passive: true });
+
   /* ---------- El hilo que une la página y termina en el contacto ---------- */
   const svg = document.getElementById('hilo'), via = svg.firstElementChild;
   let largo = 0, hecho = 0, marcoHilo = 0, muestras = [];
