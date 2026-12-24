@@ -38,26 +38,23 @@ try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'oscuro
 <main id="contenido" tabindex="-1">
   <section aria-labelledby="titulo">
     <h1 id="titulo">Accesibilidad</h1>
-    <p class="motivo">Quiero que cualquier persona pueda usar esta web. El objetivo es cumplir las pautas WCAG 2.2 en su nivel AA. Todavía no afirmo que las cumpla, porque faltan pruebas.</p>
+    <p class="motivo">Quiero que cualquier persona pueda usar esta web. El objetivo es cumplir las pautas WCAG 2.2 en su nivel AA. Todavía no afirmo que las cumpla, porque falta probarla con un lector de pantalla real.</p>
   </section>
   <section class="claro nota" aria-label="Estado de las pruebas">
     <div>
       <h2>Qué se ha probado</h2>
-      <p>Con pruebas automáticas en Chromium, en modo claro y oscuro, en anchos de 320 a 1280 píxeles:</p>
-      <ul>
+      <p>La he revisado en Firefox, en Safari y en móviles y tabletas reales. Además, ha pasado pruebas automáticas en Chromium, en modo claro y oscuro, en anchos de 320 a 1280 píxeles:</p>
+      <ul role="list">
         <li>El contraste de los textos.</li>
         <li>El uso con teclado, con el foco siempre visible.</li>
         <li>La lectura en pantallas estrechas y con más espacio entre letras, palabras y líneas.</li>
         <li>El movimiento: se puede pausar en escritorio, se detiene solo en móvil y respeta la opción de reducir movimiento.</li>
+        <li>Lo que recibe un lector de pantalla, con un simulador: orden, encabezados, listas y nombres de enlaces y botones.</li>
       </ul>
     </div>
     <div>
       <h2>Qué falta por probar</h2>
-      <ul>
-        <li>Lectores de pantalla, empezando por VoiceOver.</li>
-        <li>Los navegadores Firefox y Safari.</li>
-        <li>Móviles y tabletas reales.</li>
-      </ul>
+      <p>El uso con un lector de pantalla real, empezando por VoiceOver.</p>
       <p>Última revisión: <time datetime="2026-12-24">24 de diciembre de 2026</time>.</p>
     </div>
   </section>

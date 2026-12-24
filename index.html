@@ -66,6 +66,7 @@ try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'oscuro
     <span class="ayuda" aria-hidden="true">Cambiar a modo oscuro</span>
   </button>
 </header>
+<!-- role="list": Safari deja de anunciar como listas las que no llevan viñeta. -->
 <main id="contenido" tabindex="-1">
   <section class="portada" aria-labelledby="titulo">
     <canvas id="lienzo" role="img" aria-label="Unas líneas enredadas se ordenan hasta dibujar a Lester Montá, que sobresale de la ventana de una pantalla delante de un gran sol"></canvas>
@@ -79,7 +80,7 @@ try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'oscuro
 
   <section id="creo" class="claro" aria-labelledby="creo-t">
     <h2 id="creo-t" class="entrada">Creo en un diseño capaz de</h2>
-    <ul class="creencias">
+    <ul class="creencias" role="list">
       <li>generar confianza,</li>
       <li>reducir incertidumbre,</li>
       <li>acelerar decisiones</li>
@@ -91,7 +92,7 @@ try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'oscuro
 
   <section id="foco" aria-labelledby="foco-t">
     <h2 id="foco-t">Qué hago como Design Manager</h2>
-    <ul class="foco">
+    <ul class="foco" role="list">
       <li>
         <h3>Estrategia</h3>
         <p>Defino estrategias y propuestas de diseño para nuevos retos de negocio.</p>
@@ -125,7 +126,7 @@ try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'oscuro
     </ul>
     <div class="paso" aria-hidden="true"></div>
     <h2>Y en el día a día</h2>
-    <ul class="dia">
+    <ul class="dia" role="list">
       <li><h3>Calidad</h3><p>Reviso entregables, aseguro la coherencia y valido que respondan a lo que el proyecto necesita.</p></li>
       <li><h3>Delivery</h3><p>Planifico y coordino el trabajo de diseño, y sigo hitos, dependencias y plazos.</p></li>
       <li><h3>Riesgos</h3><p>Identifico bloqueos, cambios de alcance y problemas de capacidad, y propongo medidas preventivas.</p></li>
@@ -137,7 +138,7 @@ try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'oscuro
   <section id="ia" class="claro" aria-labelledby="ia-t">
     <h2 id="ia-t"><span>La IA la tiene cualquiera.</span> <span>El criterio, no.</span></h2>
     <p class="motivo">Trabajo con IA desde la preventa y las propuestas hasta la entrega, en todas las fases del diseño:</p>
-    <ol class="fases">
+    <ol class="fases" role="list">
       <li>investigación,</li>
       <li>definición,</li>
       <li>ideación,</li>
@@ -150,10 +151,10 @@ try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'oscuro
 
   <section class="noche" aria-labelledby="clientes-t">
     <h2 id="clientes-t">Más de 15 años junto a grandes organizaciones</h2>
-    <ul class="clientes">
+    <ul class="clientes" role="list">
       <li>
         <h3>Servicios financieros</h3>
-        <ul>
+        <ul role="list">
           <li>BBVA</li>
           <li>CaixaBank</li>
           <li>Cajamar</li>
@@ -163,7 +164,7 @@ try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'oscuro
       </li>
       <li>
         <h3>Energía</h3>
-        <ul>
+        <ul role="list">
           <li>Endesa</li>
           <li>Iberdrola</li>
           <li>Repsol</li>
@@ -172,7 +173,7 @@ try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'oscuro
       </li>
       <li>
         <h3>Telecomunicaciones</h3>
-        <ul>
+        <ul role="list">
           <li>Telefónica</li>
           <li>O2</li>
         </ul>
@@ -180,7 +181,7 @@ try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'oscuro
       </li>
       <li>
         <h3>Turismo y transporte</h3>
-        <ul>
+        <ul role="list">
           <li>NH Hoteles</li>
           <li>Air Europa</li>
           <li>Viajes El&nbsp;Corte&nbsp;Inglés</li>
@@ -189,7 +190,7 @@ try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'oscuro
       </li>
       <li>
         <h3>Industria e infraestructuras</h3>
-        <ul>
+        <ul role="list">
           <li>Acciona</li>
           <li>Bondalti Water</li>
         </ul>
@@ -197,7 +198,7 @@ try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'oscuro
       </li>
       <li>
         <h3>Retail y consumo</h3>
-        <ul>
+        <ul role="list">
           <li>Aurgi</li>
           <li>GOfit</li>
         </ul>
@@ -205,7 +206,7 @@ try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'oscuro
       </li>
       <li>
         <h3>Sector público</h3>
-        <ul>
+        <ul role="list">
           <li>Correos</li>
           <li>Gerencia de Informática de la Seguridad Social</li>
         </ul>
@@ -218,14 +219,14 @@ try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'oscuro
     <h2 id="trayectoria-t">Trayectoria</h2>
     <p class="motivo">He pasado de ejecutar y liderar proyectos a la definición estratégica, la preventa, la relación con clientes y el desarrollo de equipos de diseño.</p>
     <div class="paso" aria-hidden="true"></div>
-    <ol class="puestos">
-      <li><span>2026 a hoy</span><strong>Design Manager</strong><span>Garaje de Ideas</span></li>
-      <li><span>2018 a 2026</span><strong>UX Design Lead</strong><span>MTP Métodos y Tecnología</span></li>
-      <li><span>2017 a 2019</span><strong>Profesor de UX</strong><span>Universidad Politécnica de Madrid</span></li>
-      <li><span>2016 a 2017</span><strong>Designer y UX Consultant</strong><span>MTP Métodos y Tecnología</span></li>
-      <li><span>2014 a 2016</span><strong>Designer y UX Consultant</strong><span>everis</span></li>
-      <li><span>2013</span><strong>UX Consultant</strong><span>KPMG España</span></li>
-      <li><span>2009 a 2013</span><strong>Diseño gráfico, dirección de arte y producción web</strong><span>Gran Canaria Live TV, Plenummedia y otros</span></li>
+    <ol class="puestos" role="list">
+      <li><span>2026 a hoy</span> <strong>Design Manager</strong> <span>Garaje de Ideas</span></li>
+      <li><span>2018 a 2026</span> <strong>UX Design Lead</strong> <span>MTP Métodos y Tecnología</span></li>
+      <li><span>2017 a 2019</span> <strong>Profesor de UX</strong> <span>Universidad Politécnica de Madrid</span></li>
+      <li><span>2016 a 2017</span> <strong>Designer y UX Consultant</strong> <span>MTP Métodos y Tecnología</span></li>
+      <li><span>2014 a 2016</span> <strong>Designer y UX Consultant</strong> <span>everis</span></li>
+      <li><span>2013</span> <strong>UX Consultant</strong> <span>KPMG España</span></li>
+      <li><span>2009 a 2013</span> <strong>Diseño gráfico, dirección de arte y producción web</strong> <span>Gran Canaria Live TV, Plenummedia y otros</span></li>
     </ol>
   </section>
 </main>
