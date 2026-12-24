@@ -37,6 +37,12 @@
   oscuro.addEventListener('change', aplica);
   aplica();
 
+  /* ---------- Zoom del navegador: innerWidth encoge al ampliar y outerWidth no (en Firefox encogen los dos; ahí actúa el CSS) ---------- */
+  const conRaton = matchMedia('(hover: hover) and (pointer: fine)');
+  const mideZoom = () => raiz.classList.toggle('ampliada', conRaton.matches && outerWidth / innerWidth > 1.9);
+  addEventListener('resize', mideZoom);
+  mideZoom();
+
   /* ---------- Cabecera fija: su alto visible y los colores de la sección que cubre ---------- */
   const cabecera = document.querySelector('.cabecera'), enlaces = cabecera.querySelector('nav');
   const zonas = [...document.querySelectorAll('section, footer')];

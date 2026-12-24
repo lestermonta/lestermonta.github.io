@@ -259,8 +259,20 @@ h1 + .motivo { margin-top: 32px; }
   .cabecera { gap: 0 8px; }
 }
 
-/* Ordenador con mucho zoom: los titulares van en vw, que no crece al ampliar. Aquí doblan su tamaño del 100 % (WCAG 1.4.4). */
-@media (max-width: 480px) and (hover: hover) and (pointer: fine) {
+/* WCAG 1.4.4. Los titulares van en vw, que no crece al ampliar: con zoom del 200 % o más doblan su vw para llegar al doble de tamaño.
+   La clase la pone cabecera.js. La consulta de debajo cubre los navegadores donde el zoom no se puede medir. */
+.ampliada :is(h1, h2, h3, .creencias, .fases, .clientes) { hyphens: auto; hyphenate-limit-chars: 10; overflow-wrap: break-word; }
+.ampliada h1 { font-size: clamp(2.25rem, 12.5vw, 6rem); }
+.ampliada h2 { font-size: clamp(1.75rem, 9.3vw, 4.25rem); }
+.ampliada .entrada { font-size: clamp(1.375rem, 4.1vw, 1.75rem); }
+.ampliada .creencias { font-size: min(16.1vw, 8rem); }
+.ampliada .motivo { font-size: clamp(1.375rem, 4.5vw, 2rem); }
+.ampliada :is(.foco h3, .fases, .nota h2) { font-size: clamp(1.75rem, 7.1vw, 3.25rem); }
+.ampliada #ia h2 { font-size: min(13.3vw, 6.25rem); }
+.ampliada .clientes ul { font-size: min(9.9vw, 5.5rem); }
+.ampliada footer h2 { font-size: min(13.1vw, 6.5rem); }
+@media (max-width: 1000px) { .ampliada .clientes > li { grid-template-columns: minmax(0, 1fr); } } /* el nombre más largo no cabe junto al sector */
+@media (max-width: 512px) and (hover: hover) and (pointer: fine) {
   h2, .creencias, .clientes { hyphens: auto; hyphenate-limit-chars: 10; overflow-wrap: break-word; }
   .creencias { font-size: 16.1vw; }
   #ia h2 { font-size: 13.3vw; }
