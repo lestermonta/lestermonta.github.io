@@ -248,7 +248,8 @@ h1 + .motivo { margin-top: 32px; }
   .clientes > li { grid-template-columns: 1fr; gap: 6px; }
   .clientes ul { font-size: clamp(1.75rem, 9.6vw, 3.5rem); }
   .cuerda { height: 32px; }
-  .foco li, .puestos li { grid-template-columns: 1fr; }
+  .foco li, .puestos li { grid-template-columns: minmax(0, 1fr); }
+  .foco svg { max-width: 100%; }
   h1 { font-size: clamp(2.25rem, 12vw, 3rem); }
   h2 { font-size: clamp(1.75rem, 8.7vw, 2.125rem); }
   #ia h2 { font-size: clamp(1.625rem, 8.6vw, 3.25rem); }
@@ -256,6 +257,15 @@ h1 + .motivo { margin-top: 32px; }
   footer h2 { font-size: clamp(2rem, 10vw, 2.5rem); }
   .cabecera nav { justify-content: space-between; gap: 0 8px; font-size: clamp(.8125rem, 4.1vw, 1rem); } /* cuatro enlaces en una fila desde 320 px */
   .cabecera { gap: 0 8px; }
+}
+
+/* Ordenador con mucho zoom: los titulares van en vw, que no crece al ampliar. Aquí doblan su tamaño del 100 % (WCAG 1.4.4). */
+@media (max-width: 480px) and (hover: hover) and (pointer: fine) {
+  h2, .creencias, .clientes { hyphens: auto; hyphenate-limit-chars: 10; overflow-wrap: break-word; }
+  .creencias { font-size: 16.1vw; }
+  #ia h2 { font-size: 13.3vw; }
+  footer h2 { font-size: 13.1vw; }
+  .clientes ul { font-size: 9.9vw; }
 }
 
 @media (max-width: 360px) { .ayuda { padding: 4px 6px; font-size: .75rem; } }
