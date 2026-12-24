@@ -3,41 +3,201 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lester Montá · Diseño de interfaces y experiencia de usuario</title>
-<meta name="description" content="Lester Montá, experto en diseño de interfaces y experiencia de usuario. Web nueva en preparación.">
+<title>Lester Montá · Design Manager</title>
+<meta name="description" content="Lester Montá, Design Manager. El diseño va más allá de las pantallas: genera confianza, reduce incertidumbre y acelera decisiones.">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffc9ae" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f3a42" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://www.lestermonta.com/">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://www.lestermonta.com/">
+<meta property="og:title" content="Lester Montá · Design Manager">
+<meta property="og:description" content="El diseño va más allá de las pantallas.">
+<meta property="og:image" content="https://www.lestermonta.com/assets/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Retrato de Lester Montá, dibujado con líneas, que sobresale de una ventana delante de un gran sol">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico">
-<style>
-:root { --fondo: #f4f5f2; --texto: #17211d; --suave: #55615b; --boton: #17211d; --boton-texto: #f4f5f2; }
-@media (prefers-color-scheme: dark) {
-  :root { --fondo: #131a17; --texto: #eef1ec; --suave: #a3afa8; --boton: #eef1ec; --boton-texto: #131a17; }
-}
-* { box-sizing: border-box; margin: 0; }
-body {
-  min-height: 100vh; min-height: 100svh;
-  display: flex; flex-direction: column; justify-content: center;
-  padding: clamp(1.5rem, 8vw, 7rem);
-  background: var(--fondo); color: var(--texto);
-  font: 400 1.125rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-h1 { font-size: clamp(3rem, 11vw, 7.5rem); font-weight: 700; line-height: 1; letter-spacing: -.035em; }
-.oficio { margin-top: 1.25rem; max-width: 32ch; font-size: clamp(1.125rem, 2.4vw, 1.5rem); line-height: 1.4; color: var(--suave); }
-.aviso { margin-top: clamp(2.5rem, 8vh, 5rem); max-width: 42ch; }
-a {
-  display: inline-block; margin-top: 1.5rem; padding: .85rem 1.4rem; border-radius: .5rem;
-  background: var(--boton); color: var(--boton-texto); font-weight: 600; text-decoration: none;
-}
-a:hover { text-decoration: underline; text-underline-offset: .2em; }
-a:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
-</style>
+<script>
+/* Antes de pintar, para que no haya un destello con el tema equivocado. */
+try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'oscuro') document.documentElement.dataset.tema = t; } catch {}
+</script>
+<link rel="preload" href="assets/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/retrato.png" as="image">
+<link rel="stylesheet" href="assets/estilo.css">
 </head>
 <body>
-<main>
-  <h1>Lester Montá</h1>
-  <p class="oficio">Experto en diseño de interfaces y experiencia de usuario</p>
-  <p class="aviso">Estoy preparando una web nueva. Mientras tanto, puedes escribirme por LinkedIn.</p>
-  <a href="https://www.linkedin.com/in/lestermonta" rel="noopener">Escríbeme en LinkedIn</a>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <strong>Lester Montá</strong>
+  <nav aria-label="Principal">
+    <a href="#creo">En qué creo</a>
+    <a href="#foco">Qué hago</a>
+    <a href="#trayectoria">Trayectoria</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <button type="button" id="tema" aria-pressed="false" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    Modo oscuro
+  </button>
+</header>
+<main id="contenido" tabindex="-1">
+  <section class="portada" aria-labelledby="titulo">
+    <canvas id="lienzo" role="img" aria-label="Unas líneas enredadas se ordenan hasta dibujar a Lester Montá, que sobresale de la ventana de una pantalla delante de un gran sol"></canvas>
+    <noscript><img class="retrato-fijo" src="assets/retrato-fijo.webp" alt="Retrato de Lester Montá dibujado con líneas" width="720" height="820"></noscript>
+    <div class="portada-texto">
+      <h1 id="titulo">El diseño va más allá de las pantallas</h1>
+      <p>Soy Lester Montá, Design Manager. Ayudo a organizaciones a convertir retos complejos en crecimiento.</p>
+    </div>
+    <button type="button" id="pausa" hidden>Pausar el movimiento</button>
+  </section>
+
+  <section id="creo" class="claro" aria-labelledby="creo-t">
+    <h2 id="creo-t" class="entrada">Creo en un diseño capaz de</h2>
+    <ul class="creencias">
+      <li>generar confianza,</li>
+      <li>reducir incertidumbre,</li>
+      <li>acelerar decisiones</li>
+      <li>y aportar valor real.</li>
+    </ul>
+    <div class="paso" aria-hidden="true"></div>
+    <p class="motivo">Me motiva construir relaciones sólidas, ayudar a crecer a las personas y participar en proyectos donde estrategia, negocio y diseño trabajan en la misma dirección.</p>
+  </section>
+
+  <section id="foco" aria-labelledby="foco-t">
+    <h2 id="foco-t">Qué hago como Design Manager</h2>
+    <ul class="foco">
+      <li>
+        <h3>Estrategia</h3>
+        <p>Defino estrategias y propuestas de diseño para nuevos retos de negocio.</p>
+        <svg data-trazo="estrategia" viewBox="0 0 240 72" aria-hidden="true"></svg>
+      </li>
+      <li>
+        <h3>Preventa</h3>
+        <p>Estimo y construyo soluciones viables y ejecutables.</p>
+        <svg data-trazo="preventa" viewBox="0 0 240 72" aria-hidden="true"></svg>
+      </li>
+      <li>
+        <h3>Clientes</h3>
+        <p>Gestiono la relación y alineo a los stakeholders.</p>
+        <svg data-trazo="clientes" viewBox="0 0 240 72" aria-hidden="true"></svg>
+      </li>
+      <li>
+        <h3>Equipos</h3>
+        <p>Desarrollo y acompaño a profesionales y equipos de diseño.</p>
+        <svg data-trazo="equipos" viewBox="0 0 240 72" aria-hidden="true"></svg>
+      </li>
+      <li>
+        <h3>Práctica</h3>
+        <p>Mejoro prácticas, procesos y formas de trabajo.</p>
+        <svg data-trazo="practica" viewBox="0 0 240 72" aria-hidden="true"></svg>
+      </li>
+      <li>
+        <h3>Conexión</h3>
+        <p>Uno negocio, experiencia de usuario y capacidad de entrega.</p>
+        <svg data-trazo="conexion" viewBox="0 0 240 72" aria-hidden="true"></svg>
+      </li>
+    </ul>
+    <div class="paso" aria-hidden="true"></div>
+    <h2>Y en el día a día</h2>
+    <ul class="dia">
+      <li><h3>Calidad</h3><p>Reviso entregables, aseguro la coherencia y valido que respondan a lo que el proyecto necesita.</p></li>
+      <li><h3>Delivery</h3><p>Planifico y coordino el trabajo de diseño, y sigo hitos, dependencias y plazos.</p></li>
+      <li><h3>Riesgos</h3><p>Identifico bloqueos, cambios de alcance y problemas de capacidad, y propongo medidas preventivas.</p></li>
+      <li><h3>Personas</h3><p>Acompaño al equipo, reparto el trabajo según prioridades y capacidades, y facilito la colaboración.</p></li>
+      <li><h3>Proyectos</h3><p>Me coordino con otros perfiles y áreas, alineo expectativas y mantengo al equipo centrado en los objetivos.</p></li>
+    </ul>
+  </section>
+
+  <section id="ia" class="claro" aria-labelledby="ia-t">
+    <h2 id="ia-t"><span>La IA la tiene cualquiera.</span> <span>El criterio, no.</span></h2>
+    <p class="motivo">Trabajo con IA desde la preventa y las propuestas hasta la entrega, en todas las fases del diseño:</p>
+    <ol class="fases">
+      <li>investigación,</li>
+      <li>definición,</li>
+      <li>ideación,</li>
+      <li>prototipado,</li>
+      <li>validación</li>
+      <li>y desarrollo.</li>
+    </ol>
+    <p class="motivo">Lo que aporto es el criterio, con más de 15 años de experiencia detrás: saber qué pedirle, qué descartar y qué decisión tomar. Eso da mejores soluciones a los clientes y ayuda a crecer a los equipos.</p>
+  </section>
+
+  <section class="noche" aria-labelledby="clientes-t">
+    <h2 id="clientes-t">Más de 15 años junto a grandes organizaciones</h2>
+    <ul class="clientes">
+      <li>
+        <h3>Banca</h3>
+        <ul>
+          <li>BBVA</li>
+          <li>Cajamar</li>
+        </ul>
+        <svg class="cuerda" viewBox="0 0 1000 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </li>
+      <li>
+        <h3>Energía</h3>
+        <ul>
+          <li>Endesa</li>
+          <li>Repsol</li>
+        </ul>
+        <svg class="cuerda" viewBox="0 0 1000 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </li>
+      <li>
+        <h3>Telecomunicaciones</h3>
+        <ul>
+          <li>Telefónica</li>
+        </ul>
+        <svg class="cuerda" viewBox="0 0 1000 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </li>
+      <li>
+        <h3>Infraestructuras</h3>
+        <ul>
+          <li>Acciona</li>
+        </ul>
+        <svg class="cuerda" viewBox="0 0 1000 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </li>
+      <li>
+        <h3>Turismo</h3>
+        <ul>
+          <li>NH Hoteles</li>
+        </ul>
+        <svg class="cuerda" viewBox="0 0 1000 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </li>
+      <li>
+        <h3>Servicios públicos</h3>
+        <ul>
+          <li>Correos</li>
+          <li><small>Gerencia de Informática de la</small> Seguridad Social</li>
+        </ul>
+        <svg class="cuerda" viewBox="0 0 1000 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </li>
+    </ul>
+    <p class="sectores">También con experiencia en retail.</p>
+  </section>
+
+  <section id="trayectoria" class="claro" aria-labelledby="trayectoria-t">
+    <h2 id="trayectoria-t">Trayectoria</h2>
+    <p class="motivo">He pasado de ejecutar y liderar proyectos a la definición estratégica, la preventa, la relación con clientes y el desarrollo de equipos de diseño.</p>
+    <div class="paso" aria-hidden="true"></div>
+    <ol class="puestos">
+      <li><span>2026 a hoy</span><strong>Design Manager</strong><span>Garaje de Ideas</span></li>
+      <li><span>2018 a 2026</span><strong>UX Design Lead</strong><span>MTP Métodos y Tecnología</span></li>
+      <li><span>2017 a 2019</span><strong>Profesor de UX</strong><span>Universidad Politécnica de Madrid</span></li>
+      <li><span>2016 a 2017</span><strong>Designer y UX Consultant</strong><span>MTP Métodos y Tecnología</span></li>
+      <li><span>2014 a 2016</span><strong>Designer y UX Consultant</strong><span>everis</span></li>
+      <li><span>2013</span><strong>UX Consultant</strong><span>KPMG España</span></li>
+      <li><span>2009 a 2013</span><strong>Diseño gráfico, dirección de arte y producción web</strong><span>Gran Canaria Live TV, Plenummedia y otros</span></li>
+    </ol>
+  </section>
 </main>
+<footer id="contacto">
+  <h2>Construyamos una relación sólida</h2>
+  <div class="paso" aria-hidden="true"></div>
+  <a class="boton" href="https://www.linkedin.com/in/lestermonta" rel="noopener">Escríbeme en LinkedIn</a>
+</footer>
+<svg id="hilo" aria-hidden="true"><path fill="none"></path></svg>
+<script src="assets/web.js" defer></script>
 </body>
 </html>
