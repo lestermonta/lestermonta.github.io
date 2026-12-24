@@ -100,13 +100,24 @@ main:focus { outline: 0; }
 @media (max-height: 320px) { .cabecera { position: relative; top: 0; } html { scroll-padding-top: 0; } }
 .cabecera strong { font-weight: 600; }
 .cabecera nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+/* Solo icono: enseña el tema al que lleva, luna en claro y sol en oscuro. */
 #tema {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px;
-  border: 2px solid currentColor; background: transparent; color: inherit;
-  font: inherit; font-size: 1rem; font-weight: 500; cursor: pointer;
+  position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; padding: 0;
+  border: 0; background: none; color: inherit; font: inherit; cursor: pointer;
 }
-#tema:hover, #tema[aria-pressed="true"] { background: var(--tinta); color: var(--fondo); border-color: var(--tinta); }
-#tema:focus-visible, #tema[aria-pressed="true"]:focus-visible { outline-color: var(--tinta); }
+#tema svg { grid-area: 1 / 1; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#tema:not(.a-claro) .sol, #tema.a-claro .luna { opacity: 0; transform: rotate(-60deg) scale(.6); }
+#tema:hover svg { stroke-width: 2.5; }
+#tema:focus-visible { outline-offset: -2px; }
+/* El tooltip va dentro del botón: se puede pasar el cursor por encima sin que se cierre, y Escape lo oculta. */
+.ayuda {
+  position: absolute; right: 0; top: 100%; padding: 6px 12px;
+  background: var(--tinta); color: var(--fondo); font-size: .9375rem; font-weight: 500; line-height: 1.4; white-space: nowrap;
+  visibility: hidden; transition: visibility 0s .25s; /* margen para llegar a él con el cursor en diagonal */
+}
+#tema:focus-visible .ayuda { visibility: visible; transition-delay: 0s; }
+@media (hover: hover) { #tema:hover .ayuda { visibility: visible; transition-delay: 0s; } }
+#tema.sin-ayuda .ayuda { visibility: hidden; transition-delay: 0s; }
 #tema[hidden] { display: none; }
 .cabecera nav { margin-left: auto; }
 .cabecera nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
@@ -135,6 +146,7 @@ h1 { max-width: 7.2em; font-size: clamp(2.75rem, 6.2vw, 6rem); line-height: .98;
 .retrato-fijo { position: absolute; right: 0; bottom: 0; width: 46%; height: 100%; object-fit: contain; object-position: right bottom; }
 @media (max-width: 1023px) {
   .cabecera nav { order: 1; width: 100%; margin: 4px 0 0; }
+  .ayuda { right: 100%; top: 50%; transform: translateY(-50%); } /* a un lado, para no tapar los enlaces */
   .portada { min-height: 0; padding-bottom: calc(min(100vw, 640px) + 40px); }
   .portada-texto { width: auto; }
   #pausa { position: absolute; left: var(--margen); bottom: 20px; }
@@ -233,11 +245,14 @@ footer h2 { max-width: 13em; font-size: clamp(2.5rem, 6.5vw, 6.5rem); line-heigh
   .cabecera { gap: 0 8px; }
 }
 
+@media (max-width: 360px) { .ayuda { padding: 4px 6px; font-size: .75rem; } }
+
 /* El hilo recorre los márgenes y los huecos entre bloques; nunca pasa sobre texto. */
 #hilo { position: absolute; z-index: 1; left: 0; top: 0; pointer-events: none; overflow: visible; }
 #hilo path { stroke: var(--hilo); stroke-width: 5; stroke-linecap: round; }
 
 @media (prefers-reduced-motion: no-preference) {
+  #tema svg { transition: opacity .25s, transform .35s cubic-bezier(.3, 0, .1, 1); }
   .cabecera { transition: background-color .25s, border-color .25s, color .25s, top .2s; }
   .foco path { stroke-dasharray: 1; stroke-dashoffset: 0; }
   .foco .espera path { stroke-dashoffset: 1; }

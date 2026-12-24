@@ -195,7 +195,10 @@
   /* ---------- Tema claro u oscuro ---------- */
   const interruptor = document.getElementById('tema');
   const aplica = () => {
-    interruptor.setAttribute('aria-pressed', esOscuro());
+    const destino = `Cambiar a modo ${esOscuro() ? 'claro' : 'oscuro'}`;
+    interruptor.setAttribute('aria-label', destino);
+    interruptor.querySelector('.ayuda').textContent = destino;
+    interruptor.classList.toggle('a-claro', esOscuro());
     // Con elección manual, la barra del navegador sigue al botón y no al sistema.
     const fondo = getComputedStyle(raiz).getPropertyValue('--fondo').trim();
     if (raiz.dataset.tema) document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = fondo; });
@@ -216,6 +219,8 @@
         { duration: 700, easing: 'cubic-bezier(.6, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' });
     }).catch(() => {});
   });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') interruptor.classList.add('sin-ayuda'); });
+  for (const t of ['pointerenter', 'pointerleave', 'focus', 'blur']) interruptor.addEventListener(t, () => interruptor.classList.remove('sin-ayuda'));
   oscuro.addEventListener('change', aplica);
   aplica();
 
