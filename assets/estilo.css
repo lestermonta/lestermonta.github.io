@@ -87,9 +87,11 @@ main:focus { outline: 0; }
   position: sticky; z-index: 2; top: calc(-1 * var(--sube, 0px));
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px;
   padding: 8px var(--margen);
-  border-bottom: 1px solid transparent; /* visible solo en alto contraste */
+  border-bottom: 1px solid transparent;
   background: var(--fondo); color: var(--tinta);
 }
+/* Al hacer scroll, una línea la separa del contenido, como en el resto de la página. */
+.cabecera.fijada { border-bottom-color: var(--tinta); }
 /* Fija, toma los colores de la sección que tiene debajo. */
 .cabecera.claro { --fondo: var(--panel); --tinta: var(--panel-tinta); }
 .cabecera.noche { --fondo: var(--noche); --tinta: var(--noche-tinta); }
@@ -200,10 +202,13 @@ footer { padding-bottom: calc(var(--aire) * 1.2); }
 footer h2 { max-width: 13em; font-size: clamp(2.5rem, 6.5vw, 6.5rem); line-height: 1; letter-spacing: -.045em; }
 .boton {
   position: relative; z-index: 2;
-  display: inline-flex; align-items: center; min-height: 64px; padding: 0 36px;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 64px; padding: 0 clamp(20px, 5vw, 36px);
   background: var(--tinta); color: var(--fondo);
   font-size: 1.25rem; font-weight: 600; text-decoration: none;
 }
+/* Solo para lectores de pantalla. */
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.boton svg { flex: none; }
 .boton:hover { background: var(--hilo); color: #0a252b; }
 .boton:focus-visible { outline-offset: -9px; }
 
@@ -232,7 +237,7 @@ footer h2 { max-width: 13em; font-size: clamp(2.5rem, 6.5vw, 6.5rem); line-heigh
 #hilo path { stroke: var(--hilo); stroke-width: 5; stroke-linecap: round; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cabecera { transition: background-color .25s, color .25s, top .2s; }
+  .cabecera { transition: background-color .25s, border-color .25s, color .25s, top .2s; }
   .foco path { stroke-dasharray: 1; stroke-dashoffset: 0; }
   .foco .espera path { stroke-dashoffset: 1; }
   .foco svg:not(.espera) path { transition: stroke-dashoffset 1.4s cubic-bezier(.3, 0, .1, 1); transition-delay: calc(var(--i) * 60ms); }
