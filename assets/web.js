@@ -294,6 +294,7 @@
     const y = cabecera.getBoundingClientRect().bottom - 1;
     const z = zonas.findLast((e) => e.getBoundingClientRect().top <= y);
     for (const t of ['claro', 'noche']) cabecera.classList.toggle(t, !!z?.classList.contains(t));
+    cabecera.classList.toggle('fijada', scrollY > 24);
   };
   new ResizeObserver(() => {
     const dosFilas = enlaces.offsetTop > interruptor.offsetTop + interruptor.offsetHeight / 2;
