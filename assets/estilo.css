@@ -224,12 +224,9 @@ footer h2 { max-width: 13em; font-size: clamp(2.5rem, 6.5vw, 6.5rem); line-heigh
   #ia h2 { font-size: clamp(1.625rem, 8.6vw, 3.25rem); }
   .creencias { font-size: clamp(1.625rem, 9.2vw, 3.25rem); }
   footer h2 { font-size: clamp(2rem, 10vw, 2.5rem); }
-  .cabecera nav { justify-content: space-between; gap: 0 12px; font-size: 1rem; }
+  .cabecera nav { justify-content: space-between; gap: 0 8px; font-size: clamp(.8125rem, 4.1vw, 1rem); } /* cuatro enlaces en una fila desde 320 px */
   .cabecera { gap: 0 8px; }
 }
-
-/* Que los cuatro enlaces fijos quepan en una fila en las pantallas más estrechas. */
-@media (max-width: 360px) { .cabecera nav { gap: 0 8px; font-size: .875rem; } }
 
 /* El hilo recorre los márgenes y los huecos entre bloques; nunca pasa sobre texto. */
 #hilo { position: absolute; z-index: 1; left: 0; top: 0; pointer-events: none; overflow: visible; }
