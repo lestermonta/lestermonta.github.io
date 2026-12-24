@@ -191,38 +191,7 @@
   tinta();
   const talla = new ResizeObserver(mide);
   talla.observe(lienzo); talla.observe(texto);
-
-  /* ---------- Tema claro u oscuro ---------- */
-  const interruptor = document.getElementById('tema');
-  const aplica = () => {
-    const destino = `Cambiar a modo ${esOscuro() ? 'claro' : 'oscuro'}`;
-    interruptor.setAttribute('aria-label', destino);
-    interruptor.querySelector('.ayuda').textContent = destino;
-    interruptor.classList.toggle('a-claro', esOscuro());
-    // Con elección manual, la barra del navegador sigue al botón y no al sistema.
-    const fondo = getComputedStyle(raiz).getPropertyValue('--fondo').trim();
-    if (raiz.dataset.tema) document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = fondo; });
-    tinta(); dibuja();
-  };
-  interruptor.hidden = false;
-  interruptor.addEventListener('click', () => {
-    const cambia = () => {
-      raiz.dataset.tema = esOscuro() ? 'claro' : 'oscuro';
-      try { localStorage.setItem('tema', raiz.dataset.tema); } catch {}
-      aplica();
-    };
-    if (!document.startViewTransition || quieto.matches) return cambia();
-    const b = interruptor.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
-    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    document.startViewTransition(cambia).ready.then(() => {
-      raiz.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
-        { duration: 700, easing: 'cubic-bezier(.6, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' });
-    }).catch(() => {});
-  });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') interruptor.classList.add('sin-ayuda'); });
-  for (const t of ['pointerenter', 'pointerleave', 'focus', 'blur']) interruptor.addEventListener(t, () => interruptor.classList.remove('sin-ayuda'));
-  oscuro.addEventListener('change', aplica);
-  aplica();
+  addEventListener('cambiotema', () => { tinta(); dibuja(); });
 
   /* ---------- Un dibujo de siete líneas para cada foco ---------- */
   const onda = (u, i, k = 1) => Math.sin(u * (7 + i * 1.7) * k + i * 2.1);
@@ -297,24 +266,6 @@
     c.fuerza = marcha ? 1 : 0; pulsa(c); llegada.observe(c.svg);
     c.svg.parentElement.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') tensa(c, .7); });
   });
-
-  /* ---------- Cabecera fija: su alto visible y los colores de la sección que cubre ---------- */
-  const cabecera = document.querySelector('.cabecera'), enlaces = cabecera.querySelector('nav');
-  const zonas = [...document.querySelectorAll('section, footer')];
-  const viste = () => {
-    const y = cabecera.getBoundingClientRect().bottom - 1;
-    const z = zonas.findLast((e) => e.getBoundingClientRect().top <= y);
-    for (const t of ['claro', 'noche']) cabecera.classList.toggle(t, !!z?.classList.contains(t));
-    cabecera.classList.toggle('fijada', scrollY > 24);
-  };
-  new ResizeObserver(() => {
-    const dosFilas = enlaces.offsetTop > interruptor.offsetTop + interruptor.offsetHeight / 2;
-    const sube = dosFilas ? enlaces.offsetTop - 4 : 0;
-    raiz.style.setProperty('--sube', `${sube}px`);
-    raiz.style.setProperty('--fijo', `${cabecera.offsetHeight - sube}px`);
-    viste();
-  }).observe(cabecera);
-  addEventListener('scroll', viste, { passive: true });
 
   /* ---------- El hilo que une la página y termina en el contacto ---------- */
   const svg = document.getElementById('hilo'), via = svg.firstElementChild;
