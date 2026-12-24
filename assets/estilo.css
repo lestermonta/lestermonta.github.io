@@ -99,6 +99,8 @@ main:focus { outline: 0; }
 .cabecera:has(#tema:focus-visible) { top: 0; }
 @media (max-height: 320px) { .cabecera { position: relative; top: 0; } html { scroll-padding-top: 0; } }
 .cabecera strong { font-weight: 600; }
+.inicio { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
+.inicio:hover { text-decoration: underline; }
 .cabecera nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
 /* Solo icono: enseña el tema al que lleva, luna en claro y sol en oscuro. */
 #tema {
@@ -218,6 +220,17 @@ footer h2 { max-width: 13em; font-size: clamp(2.5rem, 6.5vw, 6.5rem); line-heigh
   background: var(--tinta); color: var(--fondo);
   font-size: 1.25rem; font-weight: 600; text-decoration: none;
 }
+.pie { margin-top: 48px; }
+.pie a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
+
+/* Página de accesibilidad. */
+h1 + .motivo { margin-top: 32px; }
+.motivo + .boton { margin-top: 40px; }
+.nota { display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(40px, 8vw, 128px); }
+.nota h2 { font-size: clamp(1.75rem, 3.5vw, 3.25rem); }
+.nota p { margin-top: 24px; font-size: 1.25rem; line-height: 1.4; }
+.nota ul { margin-top: 24px; font-size: 1.25rem; line-height: 1.4; }
+.nota li { padding: 14px 0; border-top: 1px solid var(--panel-suave); }
 /* Solo para lectores de pantalla. */
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .boton svg { flex: none; }
@@ -225,7 +238,7 @@ footer h2 { max-width: 13em; font-size: clamp(2.5rem, 6.5vw, 6.5rem); line-heigh
 .boton:focus-visible { outline-offset: -9px; }
 
 @media (max-width: 1000px) {
-  #ia { grid-template-columns: 1fr; }
+  #ia, .nota { grid-template-columns: 1fr; }
   #ia .fases { grid-column: 1; grid-row: auto; align-self: auto; }
   .dia { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
   .foco li { grid-template-columns: 1fr 1.3fr; }

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accesibilidad · Lester Montá</title>
+<meta name="description" content="Objetivo de accesibilidad de lestermonta.com: qué se ha probado, qué falta y cómo avisar de un problema.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffc9ae" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f3a42" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.lestermonta.com/accesibilidad/">
+<link rel="icon" href="../favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/icono-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>
+/* Antes de pintar, para que no haya un destello con el tema equivocado. */
+try { const t = localStorage.getItem('tema'); if (t === 'claro' || t === 'oscuro') document.documentElement.dataset.tema = t; } catch {}
+</script>
+<link rel="preload" href="../assets/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/estilo.css?v=10">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <a class="inicio" href="../" aria-label="Lester Montá, inicio">Lester Montá</a>
+  <nav aria-label="Principal">
+    <a href="../#creo">En qué creo</a>
+    <a href="../#foco">Qué hago</a>
+    <a href="../#trayectoria">Trayectoria</a>
+    <a href="../#contacto">Contacto</a>
+  </nav>
+  <button type="button" id="tema" aria-label="Cambiar a modo oscuro" hidden>
+    <svg class="luna" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sol" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+    <span class="ayuda" aria-hidden="true">Cambiar a modo oscuro</span>
+  </button>
+</header>
+<main id="contenido" tabindex="-1">
+  <section aria-labelledby="titulo">
+    <h1 id="titulo">Accesibilidad</h1>
+    <p class="motivo">Quiero que cualquier persona pueda usar esta web. El objetivo es cumplir las pautas WCAG 2.2 en su nivel AA. Todavía no afirmo que las cumpla, porque faltan pruebas.</p>
+  </section>
+  <section class="claro nota" aria-label="Estado de las pruebas">
+    <div>
+      <h2>Qué se ha probado</h2>
+      <p>Con pruebas automáticas en Chromium, en modo claro y oscuro, en anchos de 320 a 1280 píxeles:</p>
+      <ul>
+        <li>El contraste de los textos.</li>
+        <li>El uso con teclado, con el foco siempre visible.</li>
+        <li>La lectura en pantallas estrechas y con más espacio entre letras, palabras y líneas.</li>
+        <li>El movimiento: se puede pausar en escritorio, se detiene solo en móvil y respeta la opción de reducir movimiento.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Qué falta por probar</h2>
+      <ul>
+        <li>Lectores de pantalla, empezando por VoiceOver.</li>
+        <li>Los navegadores Firefox y Safari.</li>
+        <li>Móviles y tabletas reales.</li>
+      </ul>
+      <p>Última revisión: <time datetime="2026-12-24">24 de diciembre de 2026</time>.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <h2>¿Algo no te funciona?</h2>
+  <p class="motivo">Cuéntame qué intentabas hacer y con qué navegador o ayuda técnica.</p>
+  <a class="boton" href="https://www.linkedin.com/in/lestermonta" target="_blank" rel="noopener">Escríbeme en LinkedIn<span class="oculto"> (se abre en una ventana nueva)</span>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.25"/></svg></a>
+</footer>
+<script src="../assets/cabecera.js?v=10" defer></script>
+</body>
+</html>
