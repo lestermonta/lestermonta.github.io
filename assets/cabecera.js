@@ -58,7 +58,7 @@
   const zonas = [...document.querySelectorAll('section, footer')];
   const viste = () => {
     const y = cabecera.getBoundingClientRect().bottom - 1;
-    const z = zonas.findLast((e) => e.getBoundingClientRect().top <= y);
+    const z = zonas.filter((e) => e.getBoundingClientRect().top <= y).pop(); // findLast falla en Safari anterior a 15.4
     for (const t of ['claro', 'noche']) cabecera.classList.toggle(t, !!z?.classList.contains(t));
     cabecera.classList.toggle('fijada', scrollY > 24);
   };
