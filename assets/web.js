@@ -15,7 +15,7 @@
   const g = lienzo.getContext('2d');
   const ENTRADA = 2800; // ms que tarda el enredo en ordenarse al cargar
 
-  let W = 0, H = 0, finTexto = 0, foto = null, color = {}, lineas = [];
+  let W = 0, H = 0, finTexto = 0, foto = null, sinFoto = false, color = {}, lineas = [];
   let marcha = !quieto.matches, visible = true, marco = 0, previo = 0;
   let tiempo = 0, entrada = marcha ? 0 : 1, puntero = 0, empuje = 0;
 
@@ -160,9 +160,9 @@
   };
   const arranca = () => {
     cancelAnimationFrame(marco); previo = 0;
-    boton.hidden = unaVez.matches;
+    boton.hidden = unaVez.matches || sinFoto;
     boton.textContent = marcha ? 'Pausar el movimiento' : 'Activar el movimiento';
-    if (marcha && visible && !acabada()) marco = requestAnimationFrame(paso);
+    if (marcha && visible && !sinFoto && !acabada()) marco = requestAnimationFrame(paso);
     else dibuja();
   };
 
@@ -186,6 +186,14 @@
     const d = x.getImageData(0, 0, c.width, c.height).data;
     foto = { w: c.width, h: c.height, d: Uint8Array.from({ length: c.width * c.height }, (_, i) => d[i * 4]) };
     dibuja();
+  };
+  // Sin la foto no hay retrato que dibujar: se enseña el fijo y, si tampoco carga, quedan las líneas ordenadas y quietas.
+  img.onerror = () => {
+    sinFoto = true; entrada = 1; arranca();
+    const fijo = new Image(720, 820);
+    fijo.className = 'retrato-fijo'; fijo.alt = 'Retrato de Lester Montá dibujado con líneas';
+    fijo.onload = () => { lienzo.hidden = true; lienzo.after(fijo); };
+    fijo.src = 'assets/retrato-fijo.webp';
   };
   img.src = 'assets/retrato.png';
   tinta();

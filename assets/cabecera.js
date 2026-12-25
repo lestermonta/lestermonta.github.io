@@ -36,6 +36,16 @@
   for (const t of ['pointerenter', 'pointerleave', 'focus', 'blur']) interruptor.addEventListener(t, () => interruptor.classList.remove('sin-ayuda'));
   oscuro.addEventListener('change', aplica);
   aplica();
+  // Al volver atrás el navegador puede recuperar la página de memoria, y otra pestaña puede cambiar el tema: se relee lo guardado.
+  const relee = () => {
+    let t = null;
+    try { t = localStorage.getItem('tema'); } catch {}
+    if ((t !== 'claro' && t !== 'oscuro') || t === raiz.dataset.tema) return;
+    raiz.dataset.tema = t;
+    aplica();
+  };
+  addEventListener('pageshow', (e) => { if (e.persisted) relee(); });
+  addEventListener('storage', relee);
 
   /* ---------- Zoom del navegador: innerWidth encoge al ampliar y outerWidth no (en Firefox encogen los dos; ahí actúa el CSS) ---------- */
   const conRaton = matchMedia('(hover: hover) and (pointer: fine)');
